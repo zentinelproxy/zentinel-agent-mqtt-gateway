@@ -356,6 +356,13 @@ rate-limit hits and inspection blocks.
 
 ## Releases and smoke test
 
+> [!WARNING]
+> Up to `0.5.0`, only the first MQTT packet of each binary WebSocket frame was
+> decoded and checked: packets after it in the same frame, and the
+> continuation frames of a split message, reached the broker unchecked. A
+> malformed packet could also crash the agent. Fixed in `0.6.0` (#9); use
+> `0.6.0` or later.
+
 Releases are built from their tag by the shared pipeline in
 [`zentinelproxy/.github`](https://github.com/zentinelproxy/.github)
 (`agent-release.yml`): each platform's binary is run behind a real Zentinel
