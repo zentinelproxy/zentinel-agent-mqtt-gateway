@@ -1,6 +1,6 @@
 [package]
 name = "zentinel-agent-mqtt-gateway"
-version = "0.6.0"
+version = "0.6.1"
 edition = "2021"
 rust-version = "1.94.1"
 authors = ["Zentinel Contributors"]
@@ -23,7 +23,7 @@ path = "src/lib.rs"
 
 [dependencies]
 # Zentinel protocol
-zentinel-agent-protocol = "0.6"
+zentinel-agent-protocol = "0.6.69"
 
 # MQTT parsing
 mqttrs = "0.4"
