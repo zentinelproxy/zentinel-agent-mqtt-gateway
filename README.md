@@ -136,7 +136,7 @@ Command-line flags (none read environment variables):
 | Flag | Default | Meaning |
 |---|---|---|
 | `-s, --socket <PATH>` | `/tmp/zentinel-mqtt-agent.sock` | Unix socket to listen on (agent protocol v2) |
-| `--grpc-address <ADDR>` | none | Serve gRPC (agent protocol v2) on this address instead of the socket |
+| `--grpc-address <ADDR>` | none | Serve gRPC (agent protocol v2) on this address instead of the socket. Zentinel sends no WebSocket frames over gRPC and, from 26.12_14, refuses a `websocket_frame` agent configured with it, so use the socket to inspect frames |
 | `-c, --config <PATH>` | built-in defaults | JSON configuration file |
 | `--log-level <LEVEL>` | `info` | Log level; `RUST_LOG` takes precedence |
 | `--json-logs` | off | Log as JSON |
@@ -370,7 +370,8 @@ by [`scripts/smoke-test.sh`](scripts/smoke-test.sh) before anything is
 published, and CI runs the same smoke job on every push. Over the Unix socket
 and over gRPC, fail-closed, it checks the v2 handshake, that plain HTTP
 requests are forwarded, and that with the agent stopped requests are
-refused. The harness speaks plain HTTP only, so the MQTT packet checks (ACLs, payload inspection, QoS, retained messages) are covered by
+refused. The agent subscribes to WebSocket frames over the socket only,
+as Zentinel refuses that over gRPC. The harness speaks plain HTTP only, so the MQTT packet checks (ACLs, payload inspection, QoS, retained messages) are covered by
 `cargo test`, not by the smoke test. Locally:
 
 ```bash
